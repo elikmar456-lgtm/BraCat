@@ -1,0 +1,380 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BraCat | Доска объявлений</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a1628;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: #0f1f38;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 400px;
+            margin: 100px auto;
+            text-align: center;
+            border: 1px solid #1e90ff;
+        }
+
+        input {
+            padding: 15px;
+            width: 100%;
+            margin: 10px 0;
+            background: #0a1628;
+            border: 1px solid #1e90ff;
+            color: #fff;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        textarea {
+            padding: 15px;
+            width: 100%;
+            margin: 10px 0;
+            background: #0a1628;
+            border: 1px solid #1e90ff;
+            color: #fff;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            resize: vertical;
+        }
+
+        button {
+            padding: 15px 30px;
+            margin: 5px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        h3 {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        p {
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .btn1 {
+            background: #1e90ff;
+            color: #fff;
+            width: 100%;
+        }
+
+        .btn1:hover {
+            background: #0077ea;
+        }
+
+        .btn2 {
+            background: transparent;
+            color: #1e90ff;
+            border: 2px solid #1e90ff;
+            width: 100%;
+        }
+
+        .btn2:hover {
+            background: rgba(30, 144, 255, 0.1);
+        }
+
+        .btn3 {
+            background: #2ed573;
+            color: #fff;
+            width: 100%;
+        }
+
+        .btn3:hover {
+            background: #1abc4a;
+        }
+
+        .btn4 {
+            background: #ff4757;
+            color: #fff;
+            padding: 8px 15px;
+            font-size: 12px;
+        }
+
+        .btn4:hover {
+            background: #e0313f;
+        }
+
+        .card {
+            background: #0f1f38;
+            border: 1px solid #1e90ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .card:hover {
+            border-color: #4da6ff;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .price {
+            color: #ffa502;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #0f1f38;
+            border-bottom: 1px solid #1e90ff;
+        }
+
+        .admin-panel {
+            background: #0f1f38;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 15px;
+            border: 1px solid #1e90ff;
+        }
+
+        .products-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px 20px;
+            border-top: 1px solid #1e90ff;
+            background: #0f1f38;
+        }
+
+        .footer h2 {
+            color: #4da6ff;
+            font-size: 26px;
+        }
+
+        .footer .note {
+            color: #ffa502;
+            font-weight: bold;
+        }
+
+        .category {
+            color: #1e90ff;
+            font-size: 12px;
+            margin: 5px 0;
+        }
+
+        .date {
+            color: #5a7090;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #5a7090;
+            font-size: 18px;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loginScreen">
+        <div class="login-box">
+            <h1>🐱 BraCat</h1>
+            <p>Введите код или войдите как гость</p>
+            <input type="password" id="codeInput" placeholder="Код">
+            <button class="btn1" onclick="loginAdmin()">✅ Подтвердить</button>
+            <button class="btn2" onclick="loginGuest()">👤 Я не админ</button>
+            <p id="error" style="color:#ff4757"></p>
+        </div>
+    </div>
+
+    <div id="mainScreen" class="hidden">
+        <div class="header">
+            <h2>🐱 BraCat</h2>
+            <button class="btn4" onclick="logout()">🚪 Выйти</button>
+        </div>
+
+        <div id="adminPanel" class="admin-panel hidden">
+            <h3>📦 Добавить товар</h3>
+            <input type="file" id="photo" accept="image/*">
+            <input type="text" id="name" placeholder="Название">
+            <input type="number" id="price" placeholder="Цена">
+            <input type="text" id="cat" placeholder="Категория">
+            <textarea id="desc" placeholder="Описание" rows="3"></textarea>
+            <button class="btn3" onclick="addProduct()">✨ Опубликовать</button>
+        </div>
+
+        <h3 style="text-align:center; margin:20px">🛍️ Мои объявления</h3>
+        <div id="products" class="products-container"></div>
+
+        <div class="footer">
+            <p>💬 Пишите мне в MAX:</p>
+            <h2>+7 950 615 16 72</h2>
+            <p class="note">📱 А не звоните! 🚫📞</p>
+        </div>
+    </div>
+
+    <script>
+        const CODE = 'klk464946';
+        let admin = false;
+
+        function getData() {
+            return JSON.parse(localStorage.getItem('bracat') || '[]');
+        }
+
+        function saveData(data) {
+            localStorage.setItem('bracat', JSON.stringify(data));
+        }
+
+        function loginAdmin() {
+            if (document.getElementById('codeInput').value === CODE) {
+                admin = true;
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainScreen').classList.remove('hidden');
+                document.getElementById('adminPanel').classList.remove('hidden');
+                showProducts();
+            } else {
+                document.getElementById('error').textContent = '❌ Неверный код!';
+            }
+        }
+
+        function loginGuest() {
+            admin = false;
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainScreen').classList.remove('hidden');
+            document.getElementById('adminPanel').classList.add('hidden');
+            showProducts();
+        }
+
+        function logout() {
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainScreen').classList.add('hidden');
+            document.getElementById('codeInput').value = '';
+            document.getElementById('error').textContent = '';
+        }
+
+        function addProduct() {
+            const file = document.getElementById('photo').files[0];
+            const name = document.getElementById('name').value;
+            const price = document.getElementById('price').value;
+            const cat = document.getElementById('cat').value;
+            const desc = document.getElementById('desc').value;
+
+            if (!name || !price) {
+                alert('Введите название и цену!');
+                return;
+            }
+
+            const data = getData();
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    data.push({
+                        id: Date.now(),
+                        name,
+                        price,
+                        cat,
+                        desc,
+                        image: e.target.result,
+                        date: new Date().toLocaleDateString('ru')
+                    });
+                    saveData(data);
+                    showProducts();
+                    clearForm();
+                    alert('✅ Готово!');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                data.push({
+                    id: Date.now(),
+                    name,
+                    price,
+                    cat,
+                    desc,
+                    image: null,
+                    date: new Date().toLocaleDateString('ru')
+                });
+                saveData(data);
+                showProducts();
+                clearForm();
+                alert('✅ Готово!');
+            }
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Удалить?')) {
+                saveData(getData().filter(p => p.id !== id));
+                showProducts();
+            }
+        }
+
+        function clearForm() {
+            document.getElementById('name').value = '';
+            document.getElementById('price').value = '';
+            document.getElementById('cat').value = '';
+            document.getElementById('desc').value = '';
+            document.getElementById('photo').value = '';
+        }
+
+        function showProducts() {
+            const data = getData();
+            const div = document.getElementById('products');
+            if (data.length === 0) {
+                div.innerHTML = '<div class="empty-state">📭 Пока нет объявлений</div>';
+                return;
+            }
+            div.innerHTML = data.map(p => `
+                <div class="card">
+                    ${p.image ? `<img src="${p.image}" alt="${p.name}">` : '<div style="background:#0a1628;height:150px;display:flex;align-items:center;justify-content:center;font-size:40px">📦</div>'}
+                    <h3>${p.name}</h3>
+                    <div class="price">${Number(p.price).toLocaleString('ru')} ₽</div>
+                    ${p.cat ? `<div class="category">📂 ${p.cat}</div>` : ''}
+                    ${p.desc ? `<p style="color:#5a7090">${p.desc}</p>` : ''}
+                    <div class="date">📅 ${p.date}</div>
+                    ${admin ? `<button class="btn4" onclick="deleteProduct(${p.id})">🗑️ Удалить</button>` : ''}
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
